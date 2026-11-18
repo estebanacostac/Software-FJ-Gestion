@@ -1,12 +1,16 @@
-from modelos.entidad import Entidad
+from modelos.cliente import Cliente
+from modelos.excepciones import DatosInvalidosError
 
+try:
+    cliente = Cliente(
+        "C001",
+        "123456789",
+        "Carlos Pérez",
+        "carlos@gmail.com",
+        "3001234567"
+    )
 
-class Cliente(Entidad):
+    print(cliente.mostrar_informacion())
 
-    def mostrar_informacion(self):
-        return f"Identificador del cliente: {self._id}"
-
-
-cliente = Cliente("C001")
-
-print(cliente.mostrar_informacion())
+except DatosInvalidosError as error:
+    print(f"Error al crear cliente: {error}")
