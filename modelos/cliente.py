@@ -7,7 +7,12 @@ class Cliente(Entidad): # Crea la clase cliente que hereda de la clase abstracta
     def __init__(self, id_entidad, documento, nombre, correo, telefono):
         super().__init__(id_entidad)
 
+        # Validar todos los datos antes de almacenarlos.
+
         self._validar_documento(documento)
+        self._validar_nombre(nombre)
+        self._validar_correo(correo)
+        self._validar_telefono(telefono)
 
         self._documento = documento
         self._nombre = nombre
@@ -27,6 +32,11 @@ class Cliente(Entidad): # Crea la clase cliente que hereda de la clase abstracta
             raise DatosInvalidosError(
                 "El nombre no puede estar vacío."
             )
+        # Comprueba que el nombre contenga únicamente letras y espacios.
+        if not all(palabra.isalpha() for palabra in nombre.split()):
+            raise DatosInvalidosError(
+                "El nombre solo puede contener letras y espacios."
+            )
 
     def _validar_correo(self, correo):
         # Comprueba que exista un correo y que tenga una estructura básica de dirección electrónica.
@@ -35,6 +45,7 @@ class Cliente(Entidad): # Crea la clase cliente que hereda de la clase abstracta
             raise DatosInvalidosError(
                 "El correo electrónico no tiene un formato válido."
             )
+        
     def _validar_telefono(self, telefono):
         # Comprueba que el teléfono no esté vacío y que contenga únicamente dígitos.
 
