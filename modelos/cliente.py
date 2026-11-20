@@ -19,6 +19,9 @@ class Cliente(Entidad): # Crea la clase cliente que hereda de la clase abstracta
         self._correo = correo
         self._telefono = telefono
 
+    def obtener_documento(self):
+        return self._documento
+
     def _validar_documento(self, documento):
         if not documento or not documento.isdigit(): # Comprueba que los datos introducidos sean solo dígitos
             raise DatosInvalidosError(
