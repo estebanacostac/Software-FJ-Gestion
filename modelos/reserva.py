@@ -1,5 +1,6 @@
 from modelos.entidad import Entidad
 from modelos.excepciones import ReservaInvalidaError, RecursoNoDisponibleError
+from registro import logger
 
 class Reserva(Entidad):
 
@@ -51,6 +52,10 @@ class Reserva(Entidad):
 
     # Validar que la reserva se encuentre pendiente
         if self._estado != "pendiente":
+            logger.error(
+                f"Intento de confirmar reserva {self._id} "
+                f"en estado {self._estado}"
+            )
             raise ReservaInvalidaError(
                 "Solo se pueden confirmar reservas que estén pendientes."
             )
@@ -58,6 +63,10 @@ class Reserva(Entidad):
     # Comprobar que todos los recursos estén disponibles
         for recurso in self._recursos:
             if not recurso.esta_disponible():
+                logger.error(
+                    f"Intento de confirmar reserva {self._id} "
+                    f"con recurso no disponible: {recurso.obtener_id()}"
+                )
                 raise RecursoNoDisponibleError(
                     f"El recurso {recurso.obtener_id()} no está disponible. "
                     "Intente realizar una nueva reserva con los recursos disponibles."
@@ -84,12 +93,21 @@ class Reserva(Entidad):
             self._estado = "cancelada"
 
         else:
-            raise ReservaInvalidaError(f"No se puede cancelar una reserva en estado {self._estado}.")
-
+            logger.error(
+                f"Intento de cancelar reserva {self._id} "
+                f"en estado {self._estado}"
+            )
+            raise ReservaInvalidaError(
+                f"No se puede cancelar una reserva en estado {self._estado}."
+            )
     def finalizar(self):
 
 # Verificar que la reserva esté confirmada
         if self._estado != "confirmada":
+            logger.error(
+                f"Intento de finalizar reserva {self._id} "
+                f"en estado {self._estado}"
+            )
             raise ReservaInvalidaError(
                 f"No se puede finalizar una reserva en estado {self._estado}."
             )

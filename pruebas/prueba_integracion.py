@@ -1,4 +1,6 @@
 from modelos.sistema_gestion import SistemaGestion
+from registro import logger
+from modelos.excepciones import ReservaInvalidaError
 
 # Crear el sistema
 sistema = SistemaGestion()
@@ -30,7 +32,14 @@ print(reserva.mostrar_informacion())
 print("Disponibilidad inicial:", equipo.esta_disponible())
 
 # Confirmar reserva
-sistema.confirmar_reserva(reserva.obtener_id())
+try:
+    sistema.confirmar_reserva(reserva.obtener_id())
+
+except ReservaInvalidaError as error:
+    logger.error(f"Error al confirmar reserva: {error}")
+
+else:
+    logger.info("Reserva confirmada exitosamente.")
 
 print("\n=== RESERVA CONFIRMADA ===")
 print(reserva.mostrar_informacion())
@@ -634,3 +643,9 @@ try:
 except Exception as e:
     print("Reserva rechazada correctamente.")
     print("Motivo:", e)
+
+try:
+    print("\n=== PRUEBAS DE INTEGRACIÓN FINALIZADAS ===")
+
+finally:
+    logger.info("Ejecución de pruebas de integración finalizada.")
